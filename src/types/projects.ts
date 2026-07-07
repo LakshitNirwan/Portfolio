@@ -29,8 +29,8 @@ export interface Project {
 export const projects: Project[] = [
         {
           id: 1,
-          title: "BUNK BUDDIES",
-          desc: "VIT ROOMMATE APP",
+          title: "CC WEB",
+          desc: "CULTURAL CLUB WEBSITE",
           fullDesc:
             "The ultimate roommate crisis solver designed for VIT Vellore students. Find highly compatible roommates based on daily habits, sleep schedules, and overall vibes. No more random room allocations!",
           techStack: ["REACT", "NODE.JS", "EXPRESS", "MONGODB"],
@@ -48,13 +48,13 @@ export const projects: Project[] = [
         },
         {
           id: 2,
-          title: "CAMPUS MAP",
+          title: "ATLAS",
           desc: "CLASSROOM VISUALIZER",
           fullDesc:
             "An intra-academic block classroom visualizer for the VIT Vellore campus. Search for specific classrooms and visually locate them on a custom campus map grid.",
-          techStack: ["JAVASCRIPT", "HTML5 CANVAS", "CSS3", "JSON"],
-          githubLink: "https://github.com/LakshitNirwan",
-          liveLink: "#",
+          techStack: ["JAVASCRIPT", "HTML5 CANVAS", "REACT", "JSON","POSTGRESQL"],
+          githubLink: "https://github.com/LakshitNirwan/Atlas",
+          liveLink: "https://atlas-ten-inky.vercel.app/",
           clipClass: "panel-2",
           textXY: "top-[16%] left-[72%]",
           bgGray: "bg-gray-200",
@@ -67,13 +67,13 @@ export const projects: Project[] = [
         },
         {
           id: 3,
-          title: "ATLAS",
+          title: "DRUM-IT",
           desc: "MERN STACK",
           fullDesc:
             "A combined digital assignment featuring two distinct browser games engineered entirely from scratch using pure vanilla JavaScript physics and DOM manipulation.",
           techStack: ["VANILLA JS", "DOM MANIPULATION", "CSS ANIMATIONS"],
-          githubLink: "https://github.com/LakshitNirwan/Atlas",
-          liveLink: "https://atlas-ten-inky.vercel.app/",
+          githubLink: "https://github.com/LakshitNirwan/Advanced-Drum-Kit",
+          liveLink: "https://drum-it.vercel.app/",
           clipClass: "panel-3",
           textXY: "top-[48%] left-[17%]",
           bgGray: "bg-gray-300",
@@ -85,7 +85,7 @@ export const projects: Project[] = [
           bgSettings: "bg-[position:0%_50%] bg-[length:40%_44%] bg-no-repeat",
         },
         {
-          id: 4,
+          id: 5,
           title: "PORTFOLIO",
           desc: "THE ARCHIVES",
           fullDesc:
@@ -104,7 +104,7 @@ export const projects: Project[] = [
           bgSettings: "bg-[position:100%_48%] bg-[length:42%_31%] bg-no-repeat",
         },
         {
-          id: 5,
+          id: 4,
           title: "B³ PROMO",
           desc: "VINNOVATE-IT",
           fullDesc:

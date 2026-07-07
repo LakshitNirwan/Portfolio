@@ -43,7 +43,7 @@ export default function Contact({
         </a>
 
         <a
-          href="./Lakshit_Nirwan_Resume.pdf"
+          href="./assets/images/Lakshit_Nirwan_Resume.pdf"
           download="Lakshit_Nirwan_Resume.pdf"
           className={`${
             isInkMode

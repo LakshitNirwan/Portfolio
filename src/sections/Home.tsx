@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import React from "react";
 
-import { projects } from "../data/projects";
+import { featuredProjects } from "../data/featuredProjects";
 import { hoverEffect } from "../utils/hoverEffect";
 import type { Project } from "../types/projects.ts";
 
@@ -511,145 +511,23 @@ export default function Home({
           </h2>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-
-          <motion.div
-            initial={{
-              opacity: 0,
-              y: 50,
-              rotate: -1,
-            }}
-            whileInView={{
-              opacity: 1,
-              y: 0,
-              rotate: -1,
-            }}
-            viewport={{ once: true }}
-            whileHover={{
-              scale: 1.05,
-              rotate: 0,
-              zIndex: 10,
-            }}
-            className="bg-white border-4 border-black p-0 shadow-comic relative z-0 hover:z-10"
-          >
-            <div
-              className={`${
-                isInkMode
-                  ? "bg-gray-800"
-                  : "bg-comic-red"
-              } border-b-4 border-black p-3 flex justify-between items-center transition-colors`}
-            >
-              <span className="font-display text-white text-xl">
-                MISSION #01
-              </span>
-
-              <span className="bg-white border-2 border-black px-2 text-xs font-bold">
-                SUCCESS
-              </span>
-            </div>
-
-            <div className="p-6">
-              <h3 className="font-display text-3xl mb-2">
-                ATLAS
-              </h3>
-
-              <p className="mb-4 font-bold text-gray-600">
-                TARGET: MERN STACK
-              </p>
-
-              <p className="mb-6">
-                Built a campus navigation web-app.
-                Implemented Dijkstra's algorithm
-                for efficient pathfinding.
-              </p>
-
-              <button
-                onClick={() =>
-                  setSelectedProject(projects[2])
-                }
-                className={`block text-center w-full ${
-                  isInkMode
-                    ? "bg-black text-white"
-                    : "bg-comic-yellow text-black"
-                } border-4 border-black py-2 font-display text-xl transition-colors hover:bg-black hover:text-white`}
-              >
-                VIEW FULL DETAILS
-              </button>
-            </div>
-          </motion.div>
-          <motion.div
-                  initial={{ opacity: 0, y: 50, rotate: 1 }}
-                  whileInView={{ opacity: 1, y: 0, rotate: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: 0.1 }}
-                  whileHover={{ scale: 1.05, rotate: 0, zIndex: 10 }}
-                  className="bg-white border-4 border-black p-0 shadow-comic mt-8 md:mt-0 relative z-0 hover:z-10"
-                >
-                  <div
-                    className={`${isInkMode ? "bg-gray-600" : "bg-comic-cyan"} border-b-4 border-black p-3 flex justify-between items-center transition-colors`}
-                  >
-                    <span className="font-display text-white text-xl">
-                      MISSION #02
-                    </span>
-                    <span className="bg-white border-2 border-black px-2 text-xs font-bold">
-                      LIVE
-                    </span>
-                  </div>
-                  <div className="p-6">
-                    <h3 className="font-display text-3xl mb-2">
-                      CHAT APP 3000
-                    </h3>
-                    <p className="mb-4 font-bold text-gray-600">
-                      TARGET: SOCKET.IO
-                    </p>
-                    <p className="mb-6">
-                      Real-time communication achieved. Slayed latency issues
-                      with WebSockets. It talks back!
-                    </p>
-                    <a
-                      href="#works"
-                      className={`block text-center w-full ${isInkMode ? "bg-white text-black" : "bg-comic-purple text-white"} border-4 border-black py-2 font-display text-xl transition-colors hover:bg-black hover:text-white`}
-                    >
-                      VIEW FULL DETAILS
-                    </a>
-                  </div>
-                </motion.div>
-                <motion.div
-                  initial={{ opacity: 0, y: 50, rotate: -1 }}
-                  whileInView={{ opacity: 1, y: 0, rotate: -1 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: 0.2 }}
-                  whileHover={{ scale: 1.05, rotate: 0, zIndex: 10 }}
-                  className="bg-white border-4 border-black p-0 shadow-comic relative z-0 hover:z-10"
-                >
-                  <div
-                    className={`${isInkMode ? "bg-gray-200" : "bg-comic-yellow"} border-b-4 border-black p-3 flex justify-between items-center transition-colors`}
-                  >
-                    <span className="font-display text-black text-xl">
-                      MISSION #03
-                    </span>
-                    <span className="bg-white border-2 border-black px-2 text-xs font-bold">
-                      W.I.P.
-                    </span>
-                  </div>
-                  <div className="p-6">
-                    <h3 className="font-display text-3xl mb-2">AI COMPANION</h3>
-                    <p className="mb-4 font-bold text-gray-600">
-                      TARGET: OPENAI API
-                    </p>
-                    <p className="mb-6">
-                      Attempting to create digital life. Currently, it just tels
-                      bad dad jokes. Progress is slow.
-                    </p>
-                    <a
-                      href="#works"
-                      className={`block text-center w-full ${isInkMode ? "bg-black text-white" : "bg-comic-red text-white"} border-4 border-black py-2 font-display text-xl transition-colors hover:bg-black hover:text-white`}
-                    >
-                      VIEW FULL DETAILS
-                    </a>
-                  </div>
-                </motion.div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {featuredProjects.map((project, index) => (
+            <article key={project.id} className="flex flex-col bg-white border-4 border-black shadow-comic">
+              <div className={`border-b-4 border-black p-3 flex flex-wrap justify-between gap-2 ${isInkMode ? "bg-gray-200" : ["bg-comic-red","bg-comic-cyan","bg-comic-yellow"][index]}`}>
+                <span className="font-display text-xl">MISSION #{String(index+1).padStart(2,"0")}</span>
+                <span className="bg-white border-2 border-black px-2 text-sm font-bold">{project.status}</span>
               </div>
+              <div className="flex flex-col flex-1 p-5">
+                <h3 className="font-display text-3xl">{project.title}</h3>
+                <p className="font-bold text-gray-700 mb-3">{project.desc}</p>
+                <p className="mb-4">{project.fullDesc}</p>
+                <p className="text-sm font-bold mb-5">{project.techStack.slice(0,4).join(" · ")}</p>
+                <button type="button" onClick={() => setSelectedProject(project)} className={`mt-auto inline-flex justify-center items-center border-[3px] border-black px-[.9rem] py-[.55rem] font-display text-[1.2rem] text-black shadow-[3px_3px_0_black] hover:translate-y-0.5 hover:shadow-[1px_1px_0_black] ${isInkMode ? "bg-white" : "bg-comic-yellow"} w-full`}>OPEN CASE FILE</button>
+              </div>
+            </article>
+          ))}
+        </div>
               <div className="flex flex-wrap justify-center gap-4 mt-12">
                 <a
                   href="#works"

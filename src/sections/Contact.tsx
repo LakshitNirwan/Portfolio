@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import resumeUrl from "../assets/images/Lakshit_Nirwan_Resume.pdf?url";
 
 interface ContactProps {
   isInkMode: boolean;
@@ -43,7 +44,7 @@ export default function Contact({
         </a>
 
         <a
-          href="./assets/images/Lakshit_Nirwan_Resume.pdf"
+          href={resumeUrl}
           download="Lakshit_Nirwan_Resume.pdf"
           className={`${
             isInkMode

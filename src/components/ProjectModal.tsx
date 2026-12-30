@@ -1,5 +1,7 @@
 import { useEffect } from "react";
 import { motion } from "framer-motion";
+import LiveCaseFile from "./LiveCaseFile";
+import { liveCaseFiles } from "../data/liveCaseFiles";
 import type { Project } from "../types/projects.ts";
 
 interface ProjectModalProps {
@@ -52,6 +54,7 @@ export default function ProjectModal({
         onClick={(e) => e.stopPropagation()}
         className={`
           modal-inner
+          ${liveCaseFiles[project.id] ? "max-h-[calc(100dvh_-_2rem)] overflow-y-auto overscroll-contain" : ""}
           relative
           w-full
           max-w-2xl
@@ -127,6 +130,8 @@ export default function ProjectModal({
             ))}
           </div>
         </div>
+
+        {liveCaseFiles[project.id] && <LiveCaseFile key={project.id} projectId={project.id} />}
 
         <div className="flex flex-wrap gap-4">
           {project.githubLink && <a

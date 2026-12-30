@@ -12,9 +12,10 @@ export default function ScrambleText({
   fakeText,
 }: ScrambleTextProps) {
   const [text, setText] = useState(fakeText);
+  const reduced = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   useEffect(() => {
-    if (reveal) {
+    if (reveal && !reduced) {
       let iterations = 0;
 
       const chars =
@@ -46,14 +47,12 @@ export default function ScrambleText({
       }, 30);
 
       return () => clearInterval(interval);
-    } else {
-      setText(fakeText);
     }
-  }, [reveal, realText, fakeText]);
+  }, [reveal, realText, reduced]);
 
   return (
     <span className="font-bold text-2xl uppercase tracking-wider">
-      {text}
+      {reveal ? (reduced ? realText : text) : fakeText}
     </span>
   );
 }

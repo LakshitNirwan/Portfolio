@@ -126,3 +126,36 @@ body {
     transparent 15deg 30deg
   );
 }
+
+/* Recruiter-friendly controls, keyboard focus and responsive archive panels. */
+html { scroll-padding-top: 6rem; }
+body { scrollbar-width: auto; -ms-overflow-style: auto; }
+::-webkit-scrollbar { display: initial; }
+:focus-visible { outline: 3px solid #FFD84D; outline-offset: 4px; }
+.skip-link { position: fixed; top: .5rem; left: .5rem; z-index: 1000; padding: .75rem; background: white; color: black; border: 3px solid black; transform: translateY(-200%); }
+.skip-link:focus { transform: none; }
+.comic-action { display: inline-flex; justify-content: center; align-items: center; border: 3px solid black; padding: .55rem .9rem; font-family: Bangers, cursive; font-size: 1.2rem; color: black; box-shadow: 3px 3px 0 black; text-align: center; }
+.comic-action:hover { transform: translateY(2px); box-shadow: 1px 1px 0 black; }
+.case-dialog { margin: auto; max-height: calc(100dvh - 2rem); overflow: auto; overscroll-behavior: contain; }
+.case-dialog::backdrop { background: rgb(0 0 0 / .70); backdrop-filter: blur(4px); }
+.works-grid { aspect-ratio: 2 / 3; max-height: 1000px; }
+.archive-panel { position: absolute; inset: 0; background-blend-mode: multiply; text-align: center; cursor: pointer; transition: filter .2s; }
+.archive-panel:hover { filter: saturate(1.25); z-index: 2; }
+.archive-panel:focus-visible { filter: saturate(1.25); z-index: 3; }
+.archive-caption { position: absolute; display: flex; flex-direction: column; align-items: center; gap: .2rem; width: max-content; max-width: 28%; transform: translate(-50%,-50%); border: 2px solid black; background: rgb(255 255 255 / .94); padding: .4rem; color: black; box-shadow: 3px 3px 0 black; }
+.archive-panel:focus-visible .archive-caption { outline: 4px solid #FFD84D; outline-offset: 3px; }
+.works-compact { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 4px; aspect-ratio: auto; max-height: none; }
+.works-compact .archive-panel { position: relative; clip-path: none; min-height: 9rem; }
+.works-compact .archive-caption { position: relative; inset: auto; transform: none; max-width: 90%; margin: auto; }
+@media (max-width: 767px) {
+  .nav-inner { gap: .2rem; max-width: 100%; flex-wrap: wrap; justify-content: center; }
+  .spider-tracker { display: none; }
+  .works-grid { display: grid; grid-template-columns: 1fr; gap: 4px; aspect-ratio: auto; max-height: none; }
+  .archive-panel { position: relative; clip-path: none; min-height: 170px; background-position: center; background-size: cover; }
+  .archive-caption { position: relative; inset: auto; transform: none; max-width: 92%; margin: auto; }
+  #about, #home, #works { overflow-wrap: anywhere; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
+}

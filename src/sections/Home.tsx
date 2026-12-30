@@ -1,17 +1,14 @@
 import { motion } from "framer-motion";
 import React from "react";
 
-import { featuredProjects } from "../data/projects";
+import { featuredProjects } from "../data/featuredProjects";
 import { hoverEffect } from "../utils/hoverEffect";
 import type { Project } from "../types/projects.ts";
 
-import resumeUrl from "../assets/images/Lakshit_Nirwan_Resume.pdf?url";
 import secretIdentity from "../assets/secret-identity.jpg";
 
 interface HomeProps {
   isInkMode: boolean;
-  recruiterMode: boolean;
-  setRecruiterMode: (value: boolean) => void;
   setIsInkMode: React.Dispatch<
     React.SetStateAction<boolean>
   >;
@@ -21,7 +18,7 @@ interface HomeProps {
 }
 
 export default function Home({
-  isInkMode, recruiterMode, setRecruiterMode,
+  isInkMode,
   setIsInkMode,
   setSelectedProject,
 }: HomeProps) {
@@ -50,12 +47,10 @@ export default function Home({
       id="home"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      className="pt-24 max-w-6xl mx-auto px-4 w-full"
+      className="pt-6 max-w-6xl mx-auto px-4 w-full"
     >
-      <div className="flex flex-wrap justify-end gap-3 w-full mb-8 z-10 relative md:pr-10">
-        <button type="button" aria-pressed={recruiterMode} onClick={() => setRecruiterMode(!recruiterMode)} className="comic-action bg-comic-yellow">{recruiterMode ? "COMIC EDITION" : "RECRUITER EDITION"}</button>
+      <div className="flex justify-end w-full mb-8 z-10 relative pr-10">
         <button
-          aria-pressed={isInkMode}
           onClick={() => setIsInkMode(!isInkMode)}
           className={`flex items-center gap-2 border-4 border-black px-3 sm:px-4 py-2 font-display text-sm sm:text-lg md:text-xl transition-all shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-y-1 hover:shadow-none ${
             isInkMode
@@ -69,7 +64,7 @@ export default function Home({
         </button>
       </div>
 
-      <header className="min-h-[55vh] flex items-center justify-center pb-12 pr-4 md:pr-10">
+      <header className="min-h-[60vh] sm:min-h-[80vh] flex items-center justify-center pb-12 pr-4 md:pr-10">
         <div className="w-full grid grid-cols-1 md:grid-cols-12 gap-6">
 
           <motion.div
@@ -121,7 +116,7 @@ export default function Home({
               damping: 20,
               delay: 0.25,
             }}
-            className={`md:col-span-8 ${themeHero} border-4 border-black p-5 sm:p-8 md:p-12 shadow-comic relative overflow-hidden origin-center transition-colors duration-300`}
+            className={`md:col-span-8 ${themeHero} border-4 border-black p-8 md:p-16 shadow-comic relative overflow-hidden origin-center transition-colors duration-300`}
           >
             <div
               className={`stripes absolute inset-0 ${
@@ -156,7 +151,7 @@ export default function Home({
                 <br />
               </h2>
 
-              <h1 className="font-display text-4xl sm:text-6xl md:text-7xl lg:text-8xl text-white text-shadow leading-none tracking-wide mb-4">
+              <h1 className="font-display text-xl sm:text-6xl md:text-7xl lg:text-8xl text-white text-shadow leading-none tracking-wide mb-4">
                 LAKSHIT NIRWAN
               </h1>
 
@@ -173,14 +168,9 @@ export default function Home({
                     : "bg-black text-white"
                 }`}
               >
-                FULL-STACK DEVELOPER · BTECH CSE · VIT VELLORE
+                "BUILDING THE WEB,
+                ONE PIXEL AT A TIME!"
               </motion.p>
-              <p className="text-white font-bold text-lg mt-4">I build interactive web applications, backend systems and algorithm-driven products.</p>
-              <div className="flex flex-wrap gap-3 mt-6">
-                <a href="#featured" className="comic-action bg-comic-yellow">VIEW PROJECTS</a>
-                <a href={resumeUrl} download="Lakshit_Nirwan_Resume.pdf" className="comic-action bg-white">RÉSUMÉ ↓</a>
-                <a href="#contact" className="comic-action bg-comic-cyan">CONTACT</a>
-              </div>
             </div>
           </motion.div>
                     <div className="md:col-span-4 flex flex-col gap-6">
@@ -210,22 +200,44 @@ export default function Home({
                     : "text-white text-shadow"
                 }`}
               >
-                CORE STACK
+                POWER LEVEL
               </h2>
 
-              <p className="bg-white text-black border-2 border-black p-3 font-bold text-center">React · TypeScript · Node.js · PostgreSQL</p>
-              <p className="mt-3 text-black bg-white px-2 font-bold">Also exploring AI / ML</p>
+              <div className="w-full bg-white border-4 border-black h-8 mb-2">
+                <motion.div
+                  initial={{ width: 0 }}
+                  animate={{ width: "85%" }}
+                  transition={{
+                    delay: 0.5,
+                    duration: 1,
+                  }}
+                  className={`${
+                    isInkMode
+                      ? "bg-gray-500"
+                      : "bg-comic-yellow"
+                  } h-full border-r-4 border-black transition-colors`}
+                />
+              </div>
+
+              <p className="font-bold">
+                FULL STACK CAPABILITIES
+              </p>
             </motion.div>
 
-            <motion.a
-              href="https://github.com/LakshitNirwan"
-              target="_blank"
-              rel="noopener noreferrer"
+            <motion.div
               initial={{ rotate: 1 }}
               animate={{ rotate: 1 }}
               whileHover={{
                 scale: 1.05,
                 rotate: -2,
+              }}
+              onClick={(e) => {
+                e.stopPropagation();
+
+                window.open(
+                  "https://github.com/LakshitNirwan",
+                  "_blank"
+                );
               }}
               className="bg-white border-4 border-black p-6 h-full flex flex-col justify-center shadow-comic group cursor-pointer relative z-0 hover:z-10 transition-colors duration-300 text-black"
             >
@@ -244,14 +256,13 @@ export default function Home({
               >
                 ACCESS GITHUB REPOSITORY
               </p>
-            </motion.a>
+            </motion.div>
 
           </div>
 
         </div>
       </header>
 
-      {!recruiterMode && (
       <section className="p-4 py-20 pr-4 md:pr-10">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
 
@@ -316,7 +327,7 @@ export default function Home({
             transition={{
               type: "spring",
             }}
-            whileHover="hover" whileFocus="hover" whileTap="hover" tabIndex={0} aria-label="Reveal portrait"
+            whileHover="hover"
             className="border-4 border-black text-center shadow-comic relative overflow-hidden cursor-pointer bg-white"
           >
             <div className="p-8 opacity-0 pointer-events-none">
@@ -333,7 +344,6 @@ export default function Home({
 
             <img
               src={secretIdentity}
-              loading="lazy" decoding="async"
               alt="Lakshit Nirwan"
               className={`absolute inset-0 w-full h-full object-cover transition-all duration-300 ${
                 isInkMode
@@ -478,9 +488,29 @@ export default function Home({
         </div>
       </section>
 
-      )}
-      <section id="featured" className="p-2 sm:p-4 py-12 md:py-20 md:pr-10">
-        <h2 className="font-display text-4xl md:text-5xl bg-black text-white border-4 border-white px-5 py-2 mb-8 inline-block -rotate-1">THE MISSION LOG</h2>
+      <section className="p-4 py-20 pr-4 md:pr-10">
+
+        <motion.div
+          initial={{
+            scaleX: 0,
+            rotate: 2,
+          }}
+          whileInView={{
+            scaleX: 1,
+            rotate: 2,
+          }}
+          viewport={{ once: true }}
+          className={`${
+            isInkMode
+              ? "bg-white text-black border-black"
+              : "bg-black text-white border-white"
+          } border-4 inline-block px-6 py-2 mb-10 origin-left transition-colors`}
+        >
+          <h2 className="font-display text-3xl sm:text-4xl md:text-5xl">
+            THE MISSION LOG
+          </h2>
+        </motion.div>
+
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {featuredProjects.map((project, index) => (
             <article key={project.id} className="flex flex-col bg-white border-4 border-black shadow-comic">
@@ -493,15 +523,20 @@ export default function Home({
                 <p className="font-bold text-gray-700 mb-3">{project.desc}</p>
                 <p className="mb-4">{project.fullDesc}</p>
                 <p className="text-sm font-bold mb-5">{project.techStack.slice(0,4).join(" · ")}</p>
-                <button type="button" onClick={() => setSelectedProject(project)} className="mt-auto comic-action bg-comic-yellow w-full">OPEN CASE FILE</button>
+                <button type="button" onClick={() => setSelectedProject(project)} className={`mt-auto inline-flex justify-center items-center border-[3px] border-black px-[.9rem] py-[.55rem] font-display text-[1.2rem] text-black shadow-[3px_3px_0_black] hover:translate-y-0.5 hover:shadow-[1px_1px_0_black] ${isInkMode ? "bg-white" : "bg-comic-yellow"} w-full`}>OPEN CASE FILE</button>
               </div>
             </article>
           ))}
         </div>
-        <div className="text-center mt-8">
-          <a href="#works" className="comic-action bg-white">VIEW COMPLETE ARCHIVE</a>
-        </div>
-      </section>
+              <div className="flex flex-wrap justify-center gap-4 mt-12">
+                <a
+                  href="#works"
+                  className={`${isInkMode ? "bg-white text-black" : "bg-comic-pink text-white"} border-4 border-black px-6 sm:px-8 py-4 font-display text-xl sm:text-2xl hover:translate-y-1 hover:shadow-none shadow-comic transition-colors w-full sm:w-auto text-center`}
+                >
+                  VIEW COMPLETE ARCHIVE
+                </a>
+              </div>
+            </section>
 
             <section className="p-4 py-20 text-center pr-4 md:pr-10">
               <motion.h2
@@ -515,7 +550,7 @@ export default function Home({
               <div className="flex flex-wrap justify-center gap-6">
                 <motion.div
                   whileHover={{ scale: 1.1, rotate: 2 }}
-                  className="bg-white border-4 border-black p-4 shadow-comic transition-colors"
+                  className="bg-white border-4 border-black p-4 shadow-comic cursor-pointer transition-colors"
                 >
                   <span
                     className={`font-display text-2xl ${isInkMode ? "text-black" : "text-comic-red"}`}
@@ -525,31 +560,31 @@ export default function Home({
                 </motion.div>
                 <motion.div
                   whileHover={{ scale: 1.1, rotate: -1 }}
-                  className={`${isInkMode ? "bg-gray-200" : "bg-comic-yellow"} border-4 border-black p-4 shadow-comic transition-colors`}
+                  className={`${isInkMode ? "bg-gray-200" : "bg-comic-yellow"} border-4 border-black p-4 shadow-comic cursor-pointer transition-colors`}
                 >
                   <span className="font-display text-2xl">REACT.JS</span>
                 </motion.div>
                 <motion.div
                   whileHover={{ scale: 1.1, rotate: 3 }}
-                  className={`${isInkMode ? "bg-white" : "bg-comic-cyan"} border-4 border-black p-4 shadow-comic transition-colors`}
+                  className={`${isInkMode ? "bg-white" : "bg-comic-cyan"} border-4 border-black p-4 shadow-comic cursor-pointer transition-colors`}
                 >
                   <span className="font-display text-2xl">NODE.JS</span>
                 </motion.div>
                 <motion.div
                   whileHover={{ scale: 1.1, rotate: -2 }}
-                  className={`${isInkMode ? "bg-black text-white" : "bg-comic-purple text-white"} border-4 border-black p-4 shadow-comic transition-colors`}
+                  className={`${isInkMode ? "bg-black text-white" : "bg-comic-purple text-white"} border-4 border-black p-4 shadow-comic cursor-pointer transition-colors`}
                 >
                   <span className="font-display text-2xl">TAILWIND</span>
                 </motion.div>
                 <motion.div
                   whileHover={{ scale: 1.1, rotate: 1 }}
-                  className="bg-white border-4 border-black p-4 shadow-comic"
+                  className="bg-white border-4 border-black p-4 shadow-comic cursor-pointer"
                 >
                   <span className="font-display text-2xl">POSTGRES</span>
                 </motion.div>
                 <motion.div
                   whileHover={{ scale: 1.1, rotate: 3 }}
-                  className={`${isInkMode ? "bg-white" : "bg-comic-silver"} border-4 border-black p-4 shadow-comic transition-colors`}
+                  className={`${isInkMode ? "bg-white" : "bg-comic-silver"} border-4 border-black p-4 shadow-comic cursor-pointer transition-colors`}
                 >
                   <span
                     className={`font-display text-2xl ${isInkMode ? "text-black" : "text-black"}`}
@@ -559,7 +594,7 @@ export default function Home({
                 </motion.div>
                 <motion.div
                   whileHover={{ scale: 1.1, rotate: 3 }}
-                  className={`${isInkMode ? "bg-gray-200" : "bg-comic-sand"} border-4 border-black p-4 shadow-comic transition-colors`}
+                  className={`${isInkMode ? "bg-gray-200" : "bg-comic-sand"} border-4 border-black p-4 shadow-comic cursor-pointer transition-colors`}
                 >
                   <span
                     className={`font-display text-2xl ${isInkMode ? "text-black" : "text-comic-brown"}`}
@@ -569,7 +604,7 @@ export default function Home({
                 </motion.div>
                 <motion.div
                   whileHover={{ scale: 1.1, rotate: -1 }}
-                  className={`${isInkMode ? "bg-black text-white" : "bg-comic-blue text-white"} border-4 border-black p-4 shadow-comic transition-colors`}
+                  className={`${isInkMode ? "bg-black text-white" : "bg-comic-blue text-white"} border-4 border-black p-4 shadow-comic cursor-pointer transition-colors`}
                 >
                   <span
                     className={`font-display text-2xl ${isInkMode ? "text-white" : "text-comic-yellow"}`}
@@ -579,7 +614,7 @@ export default function Home({
                 </motion.div>
                 <motion.div
                   whileHover={{ scale: 1.1, rotate: 4 }}
-                  className={`${isInkMode ? "bg-gray-800 text-white" : "bg-comic-brown text-white"} border-4 border-black p-4 shadow-comic transition-colors`}
+                  className={`${isInkMode ? "bg-gray-800 text-white" : "bg-comic-brown text-white"} border-4 border-black p-4 shadow-comic cursor-pointer transition-colors`}
                 >
                   <span
                     className={`font-display text-2xl ${isInkMode ? "text-white" : "text-comic-sand"}`}
@@ -589,7 +624,7 @@ export default function Home({
                 </motion.div>
                 <motion.div
                   whileHover={{ scale: 1.1, rotate: 2 }}
-                  className={`${isInkMode ? "bg-gray-200" : "bg-comic-green"} border-4 border-black p-4 shadow-comic transition-colors`}
+                  className={`${isInkMode ? "bg-gray-200" : "bg-comic-green"} border-4 border-black p-4 shadow-comic cursor-pointer transition-colors`}
                 >
                   <span
                     className={`font-display text-2xl ${isInkMode ? "text-black" : "text-black"}`}
@@ -599,7 +634,7 @@ export default function Home({
                 </motion.div>
                 <motion.div
                   whileHover={{ scale: 1.1, rotate: -2 }}
-                  className={`${isInkMode ? "bg-gray-200" : "bg-white"} border-4 border-black p-4 shadow-comic transition-colors`}
+                  className={`${isInkMode ? "bg-gray-200" : "bg-white"} border-4 border-black p-4 shadow-comic cursor-pointer transition-colors`}
                 >
                   <span
                     className={`font-display text-2xl ${isInkMode ? "text-black" : "text-comic-silver"}`}
@@ -609,7 +644,7 @@ export default function Home({
                 </motion.div>
                 <motion.div
                   whileHover={{ scale: 1.1, rotate: 1 }}
-                  className={`${isInkMode ? "bg-gray-200" : "bg-comic-cyan"} border-4 border-black p-4 shadow-comic transition-colors`}
+                  className={`${isInkMode ? "bg-gray-200" : "bg-comic-cyan"} border-4 border-black p-4 shadow-comic cursor-pointer transition-colors`}
                 >
                   <span
                     className={`font-display text-2xl ${isInkMode ? "text-black" : "text-comic-brown"}`}
@@ -619,7 +654,7 @@ export default function Home({
                 </motion.div>
                 <motion.div
                   whileHover={{ scale: 1.1, rotate: -4 }}
-                  className={`${isInkMode ? "bg-gray-200" : "bg-black"} border-4 border-black p-4 shadow-comic transition-colors`}
+                  className={`${isInkMode ? "bg-gray-200" : "bg-black"} border-4 border-black p-4 shadow-comic cursor-pointer transition-colors`}
                 >
                   <span
                     className={`font-display text-2xl ${isInkMode ? "text-black" : "text-comic-silver"}`}
@@ -629,7 +664,7 @@ export default function Home({
                 </motion.div>
                 <motion.div
                   whileHover={{ scale: 1.1, rotate: 3 }}
-                  className={`${isInkMode ? "bg-gray-200" : "bg-comic-sand"} border-4 border-black p-4 shadow-comic transition-colors`}
+                  className={`${isInkMode ? "bg-gray-200" : "bg-comic-sand"} border-4 border-black p-4 shadow-comic cursor-pointer transition-colors`}
                 >
                   <span
                     className={`font-display text-2xl ${isInkMode ? "text-black" : "text-comic-purple"}`}

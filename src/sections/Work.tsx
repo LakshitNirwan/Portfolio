@@ -1,4 +1,3 @@
-import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 
 import { projects } from "../data/projects";
@@ -8,28 +7,13 @@ import type { Project } from "../types/projects.ts";
 
 interface WorksProps {
   isInkMode: boolean;
-  recruiterMode: boolean;
   onOpenModal: (project: Project) => void;
 }
 
 export default function Works({
-  isInkMode, recruiterMode,
+  isInkMode,
   onOpenModal,
 }: WorksProps) {
-  const archiveRef = useRef<HTMLDivElement>(null);
-  const [artReady, setArtReady] = useState(false);
-  useEffect(() => {
-    const node = archiveRef.current;
-    if (!node) return;
-    const observer = new IntersectionObserver(entries => {
-      if (entries.some(entry => entry.isIntersecting)) {
-        setArtReady(true);
-        observer.disconnect();
-      }
-    }, { rootMargin: "300px" });
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
   return (
     <motion.div
       id="works"
@@ -40,22 +24,20 @@ export default function Works({
     >
       <div className="w-full max-w-3xl flex flex-col">
         <div className="text-center mb-6 relative z-10">
-          <h2
+          <span
             className="border-4 border-black px-4 sm:px-8 py-3 font-display text-2xl sm:text-3xl md:text-4xl lg:text-5xl shadow-comic inline-block transform -rotate-1 transition-colors bg-white text-black"
           >
             {isInkMode
               ? "THE ARCHIVES (RAW INK)"
               : "THE ARCHIVES"}
-          </h2>
+          </span>
         </div>
 
-        <div ref={archiveRef} className={`works-grid relative w-full bg-black border-[6px] border-black shadow-comic overflow-hidden z-10 ${recruiterMode ? "works-compact" : ""}`}>
+        <div className="works-grid relative w-full aspect-square md:aspect-[2/3] max-h-[1000px] bg-black border-[6px] border-black shadow-[20px_20px_0px_rgba(0,0,0,0.5)] overflow-hidden z-10">
           {projects.map((p) => (
             <ComicBlock
               key={p.id}
               project={p}
-              compact={recruiterMode}
-              artReady={artReady}
               isInkMode={isInkMode}
               onOpenModal={onOpenModal}
             />
@@ -72,7 +54,7 @@ export default function Works({
       </div>
       <div className="flex justify-center mt-10">
         <p className="font-display text-3xl text-center text-white">
-          SELECT ANY PANEL TO OPEN CASE FILE
+          CLICK ANY PANEL TO OPEN CASE FILE
         </p>
       </div>
     </motion.div>

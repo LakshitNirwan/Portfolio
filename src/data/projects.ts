@@ -1,12 +1,30 @@
-import vector1 from "../assets/images/Vector-1.webp";
-import vector2 from "../assets/images/Vector-2.webp";
-import vector3 from "../assets/images/Vector-3.webp";
-import vector4 from "../assets/images/Vector-4.webp";
-import vector5 from "../assets/images/Vector-5.webp";
-import vector6 from "../assets/images/Vector-6.webp";
-import vector7 from "../assets/images/Vector-7.webp";
+import vector1 from "../assets/images/Vector-1.png";
+import vector2 from "../assets/images/Vector-2.png";
+import vector3 from "../assets/images/Vector-3.png";
+import vector4 from "../assets/images/Vector-4.png";
+import vector5 from "../assets/images/Vector-5.png";
+import vector6 from "../assets/images/Vector-6.png";
+import vector7 from "../assets/images/Vector-7.png";
 
-import type { Project } from "../types/projects";
+export interface Project {
+  id: number;
+  title: string;
+  desc: string;
+  fullDesc: string;
+  techStack: string[];
+  githubLink: string;
+  liveLink: string;
+
+  clipClass: string;
+  textXY: string;
+  bgGray: string;
+  bgColor: string;
+  textColor: string;
+  textureGray: string;
+  textureColor: string;
+  bgImage: string;
+  bgSettings: string;
+}
 
 export const projects: Project[] = [
         {
@@ -16,7 +34,8 @@ export const projects: Project[] = [
           fullDesc:
             "The ultimate roommate crisis solver designed for VIT Vellore students. Find highly compatible roommates based on daily habits, sleep schedules, and overall vibes. No more random room allocations!",
           techStack: ["REACT", "NODE.JS", "EXPRESS", "MONGODB"],
-          status: "Project",
+          githubLink: "https://github.com/LakshitNirwan",
+          liveLink: "#",
           clipClass: "panel-1",
           textXY: "top-[14%] left-[21%]",
           bgGray: "bg-gray-500",
@@ -29,15 +48,13 @@ export const projects: Project[] = [
         },
         {
           id: 2,
-          title: "CC WEBSITE",
-          desc: "CREATIVITY CLUB",
-          fullDesc: "Official Creativity Club website, built by a three-person team. I led frontend development and coordinated the project.",
-          techStack: ["REACT", "TAILWIND CSS", "FRAMER MOTION", "THREE.JS"],
-          status: "Deployed",
-          githubLink: "https://github.com/tejeswinisure/CC",
-          liveLink: "https://cc-jy3r.vercel.app/",
-          highlights: ["Led frontend development and project coordination", "Interactive motion and 3D visual elements"],
-          architecture: "React interface → reusable components → motion and Three.js visuals → Vercel",
+          title: "CAMPUS MAP",
+          desc: "CLASSROOM VISUALIZER",
+          fullDesc:
+            "An intra-academic block classroom visualizer for the VIT Vellore campus. Search for specific classrooms and visually locate them on a custom campus map grid.",
+          techStack: ["JAVASCRIPT", "HTML5 CANVAS", "CSS3", "JSON"],
+          githubLink: "https://github.com/LakshitNirwan",
+          liveLink: "#",
           clipClass: "panel-2",
           textXY: "top-[16%] left-[72%]",
           bgGray: "bg-gray-200",
@@ -50,15 +67,13 @@ export const projects: Project[] = [
         },
         {
           id: 3,
-          title: "STRIDE",
-          desc: "CAMPUS NAVIGATION",
-          fullDesc: "A full-stack spatial navigation platform for VIT Vellore. STRIDE (formerly Atlas) computes multi-floor and inter-building routes across a campus graph and shows them on interactive maps.",
-          techStack: ["REACT", "NODE.JS", "EXPRESS", "POSTGRESQL", "DIJKSTRA", "SVG"],
-          status: "Deployed",
-          githubLink: "https://github.com/LakshitNirwan/STRIDE",
-          liveLink: "https://stridee-ecru.vercel.app/",
-          highlights: ["1,000+ mapped campus nodes", "Multi-floor and inter-building shortest-path routing", "Interactive SVG maps and timetable-driven navigation"],
-          architecture: "React / SVG map → Express routing API → PostgreSQL campus graph → Dijkstra shortest path",
+          title: "ATLAS",
+          desc: "MERN STACK",
+          fullDesc:
+            "A combined digital assignment featuring two distinct browser games engineered entirely from scratch using pure vanilla JavaScript physics and DOM manipulation.",
+          techStack: ["VANILLA JS", "DOM MANIPULATION", "CSS ANIMATIONS"],
+          githubLink: "https://github.com/LakshitNirwan/Atlas",
+          liveLink: "https://atlas-ten-inky.vercel.app/",
           clipClass: "panel-3",
           textXY: "top-[48%] left-[17%]",
           bgGray: "bg-gray-300",
@@ -75,13 +90,12 @@ export const projects: Project[] = [
           desc: "THE ARCHIVES",
           fullDesc:
             "This exact website. A comic-book themed developer portfolio utilizing advanced CSS clip-paths, React state management, and Framer Motion for cinematic transitions.",
-          techStack: ["REACT", "TYPESCRIPT", "TAILWIND CSS", "FRAMER MOTION", "VITE"],
-          status: "Deployed",
+          techStack: ["REACT.JS", "TAILWIND CSS", "FRAMER MOTION", "BABEL"],
           githubLink: "https://github.com/LakshitNirwan/Portfolio",
           liveLink: "https://portfolio-kappa-gold-69.vercel.app",
           clipClass: "panel-5",
           textXY: "top-[48%] left-[81%]",
-          bgGray: "bg-gray-200",
+          bgGray: "bg-gray-150",
           bgColor: "bg-comic-sand",
           textColor: "text-white",
           textureGray: "halftone-gray",
@@ -96,7 +110,8 @@ export const projects: Project[] = [
           fullDesc:
             "High-impact promotional content and digital materials created for B-cube (B³), the premier hackathon organized by the VinnovateIT club.",
           techStack: ["FIGMA", "ILLUSTRATOR", "UI/UX DESIGN"],
-          status: "Design",
+          githubLink: "https://github.com/LakshitNirwan",
+          liveLink: "#",
           clipClass: "panel-4",
           textXY: "top-[48%] left-[48%]",
           bgGray: "bg-gray-600",
@@ -114,7 +129,8 @@ export const projects: Project[] = [
           fullDesc:
             "A large-scale, high-resolution physical hanging banner designed for the official VIT Creativity Club to attract new members during club rush.",
           techStack: ["GRAPHIC DESIGN", "BRANDING", "TYPOGRAPHY"],
-          status: "Design",
+          githubLink: "https://github.com/LakshitNirwan",
+          liveLink: "#",
           clipClass: "panel-6",
           textXY: "top-[84%] left-[19%]",
           bgGray: "bg-gray-300",
@@ -127,13 +143,13 @@ export const projects: Project[] = [
         },
         {
           id: 7,
-          title: "AICASA",
-          desc: "AI SECURITY RESEARCH",
-          fullDesc: "An ongoing computer science capstone exploring adaptive security assessment of explicitly authorized LLM applications. The research is focused on defensively evaluating security boundaries and learning from validated assessment evidence.",
-          techStack: ["PYTHON", "MACHINE LEARNING (PLANNED)", "LLM EVALUATION"],
-          status: "In research",
-          highlights: ["Research methodology and dataset design in progress", "Planned task-specific learning model; no completed results claimed"],
-          architecture: "Proposed: controlled assessment → evidence verification → risk analysis → learned assessment decisions",
+          title: "CLASSIFIED",
+          desc: "W.I.P.",
+          fullDesc:
+            "This file is highly classified. The developer is currently engineering something new in the lab. Check back next issue for the full reveal.",
+          techStack: ["???", "???", "COFFEE"],
+          githubLink: "https://github.com/LakshitNirwan",
+          liveLink: "#",
           clipClass: "panel-7",
           textXY: "top-[82%] left-[69%]",
           bgGray: "bg-gray-400",
@@ -146,5 +162,3 @@ export const projects: Project[] = [
             "bg-[position:100%_100%] bg-[length:71%_42%] bg-no-repeat",
         },
       ];
-
-export const featuredProjects = [3, 2, 7].map(id => projects.find(project => project.id === id)!);

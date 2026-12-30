@@ -4,7 +4,6 @@ import { motion } from "framer-motion";
 import ScrambleText from "../components/ScrambleText";
 import BeltPouch from "../components/BeltPouch";
 
-import { timelineData } from "../data/timeline";
 import sheetChar from "../assets/Sheet-Char.png";
 
 interface AboutProps {
@@ -33,6 +32,39 @@ export default function About({
           ? "grayscale contrast-150 sepia-[.1]"
           : "";
 
+        const timelineData = [
+          {
+            id: 1,
+            title: "THE ACADEMY",
+            desc: "Began training at VIT Vellore.",
+            color: "bg-comic-cyan",
+          },
+          {
+            id: 2,
+            title: "JOINING THE RANKS",
+            desc: "Became a core member of the Creativity Club and VinnovateIT Club.",
+            color: "bg-comic-red text-white",
+          },
+          {
+            id: 3,
+            title: "YANTRA'26",
+            desc: "Forged promotional materials for the B³ Hackathon.",
+            color: "bg-comic-yellow",
+          },
+          {
+            id: 4,
+            title: "THE BUNKBUDDIES INITIATIVE",
+            desc: "Engineered an app to solve the ultimate roommate crisis.",
+            color: "bg-comic-purple text-white",
+          },
+          {
+            id: 5,
+            title: "THE PROMOTION ",
+            desc: "Became the 'Events Head' at Creativity Club.",
+            color: "bg-comic-sand text-comic-brown",
+          },
+        ];
+
         return (
           <motion.div
             id="about"
@@ -41,10 +73,10 @@ export default function About({
             viewport={{ once: true }}
             className="pt-12 w-full max-w-5xl mx-auto p-4 flex flex-col relative z-10"
           >
-            <div className="bg-comic-paper border-4 border-black p-4 sm:p-8 shadow-comic relative overflow-hidden mb-16">
-              <h2 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl mb-8 border-b-4 border-black inline-block">
+            <div className="bg-comic-paper border-4 border-black p-8 shadow-comic relative overflow-hidden mb-16">
+              <h1 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl mb-8 border-b-4 border-black inline-block">
                 WHO IS THE CODER?
-              </h2>
+              </h1>
               <div className="grid md:grid-cols-2 gap-6 md:gap-12">
                 <div className="space-y-6 text-xl font-body leading-relaxed">
                   <div
@@ -86,11 +118,14 @@ export default function About({
                     )}
                   </div>
                   <p className="mt-8">
-                    <span className="font-bold text-2xl">MISSION:</span> Build useful software with thoughtful interfaces, robust algorithms and reliable backend systems.
+                    <span className="font-bold text-2xl">MISSION:</span> To rid
+                    the internet of boring, corporate designs.
                   </p>
                   <div className="bg-white border-4 border-black p-6 transform -rotate-1 shadow-sm relative">
                     <p className="italic">
-                      "I am a BTech Computer Science student at VIT Vellore, building full-stack applications and exploring AI and machine learning."
+                      "I was bitten by a radioactive keyboard at a young age.
+                      Since then, I have dedicated my life to mastering the MERN
+                      stack."
                     </p>
                   </div>
                   <p>
@@ -115,7 +150,6 @@ export default function About({
                     <div className="w-full bg-white border-4 border-black p-2 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] mb-6 relative">
                       <img
                         src={sheetChar}
-                        loading="lazy" decoding="async"
                         alt="Character Power Radar Chart"
                         className={`w-full h-auto object-contain transition-all duration-300 ${imageFilter}`}
                       />

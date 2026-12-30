@@ -126,3 +126,71 @@ body {
     transparent 15deg 30deg
   );
 }
+
+/* Full-color comic archive captions, directly on the original artwork. */
+.works-grid {
+  aspect-ratio: 2 / 3;
+  max-height: 1000px;
+}
+.archive-panel {
+  position: absolute;
+  inset: 0;
+  background-blend-mode: multiply;
+  text-align: center;
+  cursor: pointer;
+  transition: filter .2s;
+}
+.archive-panel:hover {
+  filter: saturate(1.25);
+  z-index: 2;
+}
+.archive-panel:focus-visible {
+  filter: saturate(1.25);
+  z-index: 3;
+}
+.archive-caption {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .25rem;
+  width: max-content;
+  max-width: 28%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  color: white;
+  /* No box, border, or backing fill: the comic art remains visible. */
+  text-shadow: 1px 1px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 2px 2px 2px #000;
+}
+.archive-title {
+  paint-order: stroke fill;
+  -webkit-text-stroke: .045em #111;
+  text-shadow: 2px 3px 0 #000;
+}
+.archive-panel:focus-visible .archive-caption {
+  outline: 3px dashed #FFD84D;
+  outline-offset: 5px;
+}
+@media (max-width: 767px) {
+  .works-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 4px;
+    aspect-ratio: auto;
+    max-height: none;
+  }
+  .archive-panel {
+    position: relative;
+    clip-path: none;
+    min-height: 170px;
+    background-position: center;
+    background-size: cover;
+  }
+  .archive-caption {
+    position: relative;
+    inset: auto;
+    transform: none;
+    max-width: 92%;
+    margin: auto;
+  }
+}

@@ -33,7 +33,7 @@ export default function Works({
           </span>
         </div>
 
-        <div className="works-grid relative w-full aspect-square md:aspect-[2/3] max-h-[1000px] bg-black border-[6px] border-black shadow-[20px_20px_0px_rgba(0,0,0,0.5)] overflow-hidden z-10">
+        <div className="works-grid relative w-full bg-black border-[6px] border-black shadow-[20px_20px_0px_rgba(0,0,0,0.5)] overflow-hidden z-10">
           {projects.map((p) => (
             <ComicBlock
               key={p.id}
